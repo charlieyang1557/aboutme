@@ -156,24 +156,46 @@ html { font-size: 100%; }
 }
 .job header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 104px);
   gap: .75rem 1rem;
   align-items: center;
 }
 #main .job h2 { font-size: clamp(1.375rem, 1.85vw, 1.55rem); }
 .company-mark {
-  grid-area: 1 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 3.625rem;
-  border-radius: .55rem;
-  box-shadow: inset 0 0 0 1px var(--rule);
-  padding: .375rem;
+  grid-area: 1 / 2;
+  height: clamp(54px,16vw,68px);
+  border-radius: .65rem;
+  background: #fff;
   overflow: hidden;
+  --accent: #70bb48;
+  box-shadow: 0 0 0 1px #d9e2e8, 3px 4px 0 var(--accent);
+  margin: 0 3px 4px 0;
 }
-.company-mark img { display: block; max-width: 100%; height: 100%; object-fit: contain; }
-.company-mark img[src*="UCD"] { transform: translateX(11%) scale(1.34); }
+.company-mark img {
+  flex: none;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+/* Adjust the original artwork for the different margins in each file. */
+.company-mark:has([src*="PTC"]) { background: #f8f9fa; }
+.company-mark img[src*="pinecone"] { width: auto; height: 92%; }
+/* Keep the Allschool wordmark clear of the surrounding bubbles. */
+.company-mark img[src*="Allschool"] {
+  width: 128%;
+  transform: translateX(-4.75%);
+  clip-path: inset(38% 12% 37% 22%);
+}
+.company-mark img[src*="UCD"] { width: 125%; transform: translateX(8.45%); }
+.company-mark img[src*="Launchpad"] { width: 129%; transform: translate(1%, 8%); }
+.company-mark:has([src*="pinecone"]) { --accent: #273546; }
+.company-mark:has([src*="Allschool"]) { --accent: #ff9436; }
+.company-mark:has([src*="UCD"]) { --accent: #f1bb32; }
+.company-mark:has([src*="Launchpad"]) { --accent: #648359; }
 #main .role { margin-top: .25rem; color: var(--body); line-height: 1.35; font-weight: 500; }
 #main .when {
   grid-column: 1/-1;
@@ -199,7 +221,7 @@ html { font-size: 100%; }
 #footer a, #footer h3 { color: var(--secondary); }
 
 @media (min-width: 981px) {
-  .job header { grid-template-columns: 5rem minmax(0, 1fr); align-items: start; }
+  .job header { grid-template-columns: clamp(88px, 8.25vw, 104px) minmax(0, 1fr); align-items: start; }
   .company-mark { grid-area: 1 / 1 / 3 / 2; }
   #main .when { grid-column: 2; }
 }
@@ -257,7 +279,6 @@ html { font-size: 100%; }
   #nav ul.icons { display: flex; padding-left: calc(var(--gutter) - .6rem); }
   #nav ul.icons a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .job { grid-template-columns: 1fr; gap: .9rem; padding: 1.75rem 0 1.25rem; }
-  .job header { grid-template-columns: minmax(0,1fr) 5rem; }
 }
 @media (max-width: 736px) {
   .portfolio { --gutter: clamp(1.125rem, 5.6vw, 2rem); }
@@ -279,7 +300,7 @@ html { font-size: 100%; }
 @media (max-width: 370px) {
   #main h1 { font-size: 2.125rem; }
   #main .page-link { font-size: .875rem; }
-  .job header { grid-template-columns: minmax(0,1fr) 4.25rem; gap: .65rem; }
+  .job header { gap: .65rem; }
   #main .when { column-gap: .45rem; font-size: .8375rem; }
   .when span + span::before { margin-right: .45rem; }
   .research-image { margin-left: .75rem; }

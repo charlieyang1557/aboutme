@@ -1,11 +1,44 @@
-/* The portrait and résumé links stay together above the bio on phones. */
+/* The welcome scrolls away above the profile. */
+.portfolio #header {
+  min-height: clamp(11rem, 31vh, 21rem);
+  min-height: clamp(11rem, 31svh, 21rem);
+  height: auto;
+  justify-content: center;
+  padding: 2rem var(--gutter);
+}
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+#header .greeting p {
+  margin: 0;
+  color: white;
+  font: 400 clamp(3rem, 5.6vw, 5rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+#header .continue {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  pointer-events: auto;
+}
+#header .continue:hover { border-color: white; background: #ffffff12; color: white !important; }
+#main { scroll-margin-top: 4rem; }
+#main:focus { outline: none; }
+
 #main .profile {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  grid-template-areas: "name photo" "links photo" "bio photo";
+  grid-template-areas: "name photo" "bio photo";
   column-gap: clamp(2rem, 5vw, 4.5rem);
-  row-gap: 1.625rem;
+  row-gap: .875rem;
   padding-top: var(--gutter);
 }
 .identity { grid-area: name; align-self: end; }
@@ -38,30 +71,24 @@
 #main .bio p + p { margin-top: 1rem; }
 .bio strong { color: var(--ink); }
 .resume-actions {
-  grid-area: links;
-  align-self: center;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
-  gap: .9rem;
-  max-width: 27rem;
-}
-.resume-actions a {
-  color: #fff;
-  background: var(--ink);
+  margin-top: .8rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: .875rem;
-  padding: 1rem .5rem;
-  border-radius: .6rem;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -.015em;
-  line-height: 1.25;
+  flex-wrap: wrap;
+  gap: .25rem 1.6rem;
 }
-.resume-actions .chat { background: var(--link); }
+.resume-actions a {
+  color: var(--link);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-size: .9375rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
 .resume-actions svg {
-  width: 1.55rem;
+  width: 1.125rem;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -69,58 +96,76 @@
   stroke-linejoin: round;
   stroke-width: 1.65;
 }
-.resume-actions small {
-  display: block;
-  margin-top: .18rem;
-  font-weight: 400;
-  font-size: .84375rem;
-  letter-spacing: normal;
-  color: #e4efff;
+.resume-actions a:hover span, .resume-actions a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
-#main .resume-actions a:hover { color: white !important; background: #293f5a; }
-#main .resume-actions .chat:hover { background: #104690; }
 
 @media (max-width: 980px) {
-  #main .profile { row-gap: 1.25rem; }
+  .portfolio #header { padding: 3.75rem var(--gutter) 1.5rem; }
+  #site-menu { position: absolute; top: .875rem; right: var(--gutter); }
+  #main { scroll-margin-top: 0; }
   #main .bio p { font-size: 1rem; line-height: 1.55; }
-  .resume-actions { gap: .75rem; }
-  .resume-actions a { gap: .65rem; }
 }
 @media (max-width: 736px) {
+  .portfolio #header { min-height: 26svh; padding-top: 3.625rem; }
+  .greeting { gap: .95rem; }
+  #header .greeting p { font-size: clamp(2.25rem, 10.6vw, 3rem); }
   #main .profile {
     grid-template-columns: minmax(0,1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "photo" "name" "links" "bio";
-    row-gap: 1.375rem;
+    grid-template-areas: "photo" "name" "bio";
+    row-gap: .65rem;
   }
+  .identity { margin-top: .7rem; }
+  .resume-actions { margin-top: .625rem; }
   #main .profession { margin-bottom: .5rem; font-size: .8125rem; }
   #main #name { font-size: clamp(1.875rem, 9.1vw, 2.75rem); }
   .portrait img {
-    height: min(98vw, 42vh);
-    height: clamp(12rem, min(98vw, 42svh), 26rem);
+    height: min(98vw, 38vh);
+    height: clamp(12rem, min(98vw, 38svh), 26rem);
   }
-  .resume-actions { max-width: none; }
-  .resume-actions a { padding: .875rem .4rem; font-size: 1rem; }
-  .resume-actions svg { width: 1.375rem; }
-  .resume-actions small { font-size: .8125rem; }
 }
-@media (max-width: 370px) {
-  #main .profile { row-gap: 1.125rem; }
-  .resume-actions { gap: .625rem; }
-  .resume-actions a { gap: .45rem; }
-}
-@media (orientation: landscape) and (min-width: 500px) and (max-height: 520px) {
+@media (min-width: 500px) and (max-height: 520px) {
+  .portfolio #header {
+    min-height: 4.625rem;
+    padding: .75rem var(--gutter);
+    justify-content: flex-start;
+  }
+  .greeting { flex-direction: row; gap: 1rem; }
+  #header .greeting p { font-size: 1.875rem; }
   #main .profile {
-    grid-template-areas: "name photo" "links photo" "bio bio";
+    grid-template-areas: "name photo" "bio bio";
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 1rem clamp(1.25rem, 4vw, 2.5rem);
+    gap: .7rem clamp(1.25rem, 4vw, 2.5rem);
     padding-top: 1.25rem;
   }
+  .identity { align-self: center; margin-top: 0; }
   #main #name { font-size: clamp(1.75rem, 4.8vw, 2.625rem); }
   #main .profession { margin-bottom: .5rem; }
-  .resume-actions { align-self: start; }
+  .resume-actions { gap: .25rem 1rem; }
   .portrait img {
     height: 54vh;
     height: clamp(10.5rem, 54svh, 15rem);
+  }
+}
+@media (min-width: 500px) and (max-width: 980px) and (max-height: 520px) {
+  .portfolio #header { padding-right: calc(6rem + var(--gutter)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .greeting {
+    opacity: calc(1 - var(--scroll, 0) * 1.4);
+    transform: translateY(calc(var(--scroll, 0) * 2rem));
+  }
+  .greeting:has(:focus-visible) { opacity: 1; }
+  .greeting p, .continue, #main .profile {
+    animation: rise .72s cubic-bezier(.18,.7,.2,1) backwards;
+  }
+  .continue { animation-delay: .1s; }
+  #main .profile { animation-delay: .15s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }

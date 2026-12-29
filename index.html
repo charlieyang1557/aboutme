@@ -13,12 +13,20 @@
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <script src="assets/js/portfolio.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </head>
 <body class="portfolio">
   <div id="wrapper">
     <div class="bg fixed" aria-hidden="true"></div>
     <header id="header">
-      <a href="index.html" class="logo">About me</a>
+      <div class="greeting">
+        <p>Hi, I’m <em>Charlie!</em></p>
+        <a href="#main" class="continue" aria-label="Scroll to my profile">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 4v16m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
       <button type="button" id="site-menu" aria-controls="nav" aria-expanded="false" hidden>
         <span class="menu-icon" aria-hidden="true"></span>Menu
       </button>
@@ -36,33 +44,33 @@
         <li><a href="https://github.com/charlieyang1557" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
       </ul>
     </nav>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <article class="profile" aria-labelledby="name">
-        <header class="identity">
-          <p class="profession">Data Scientist</p>
-          <h1 id="name">Yutian (Charlie) Yang</h1>
-        </header>
         <a class="portrait" href="images/charlie.JPG" target="_blank" rel="noopener noreferrer" aria-label="Open the full graduation portrait in a new tab">
           <picture>
             <source type="image/webp" srcset="images/charlie-portrait.webp">
             <img src="images/charlie.JPG" width="5039" height="7559" fetchpriority="high" alt="Yutian Yang in a graduation cap and gown at sunset">
           </picture>
         </a>
-        <div class="resume-actions">
-          <a href="images/Yutian_Yang_resume.pdf" class="document" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M14 2.75H6a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/>
-            </svg>
-            <span>Resume<small>View PDF</small></span>
-          </a>
-          <a href="https://charlieyang1557.github.io/aboutme/resume/" class="chat" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M21.25 11.25a9 9 0 0 1-9.25 8.5 10 10 0 0 1-4.15-.87l-5.1 1.87 1.62-4.74a8 8 0 0 1-1.62-4.76A9 9 0 0 1 12 2.75a9 9 0 0 1 9.25 8.5Z"/>
-              <path d="M8 11.25h.05M12 11.25h.05M16 11.25h.05" stroke-width="2.4"/>
-            </svg>
-            <span>AI Resume<small>Ask a question</small></span>
-          </a>
-        </div>
+        <header class="identity">
+          <p class="profession">Data Scientist</p>
+          <h1 id="name">Yutian (Charlie) Yang</h1>
+          <div class="resume-actions">
+            <a href="images/Yutian_Yang_resume.pdf" class="document" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M14 2.75H6a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/>
+              </svg>
+              <span>Resume</span>
+            </a>
+            <a href="https://charlieyang1557.github.io/aboutme/resume/" class="chat" target="_blank" rel="noopener noreferrer" aria-label="AI Resume (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21.25 11.25a9 9 0 0 1-9.25 8.5 10 10 0 0 1-4.15-.87l-5.1 1.87 1.62-4.74a8 8 0 0 1-1.62-4.76A9 9 0 0 1 12 2.75a9 9 0 0 1 9.25 8.5Z"/>
+                <path d="M8 11.25h.05M12 11.25h.05M16 11.25h.05" stroke-width="2.4"/>
+              </svg>
+              <span>AI Resume</span>
+            </a>
+          </div>
+        </header>
         <div class="bio">
           <p>At <strong>Onshape by PTC</strong>, I built models to detect unusual API activity and used natural language processing to analyze customer feedback. At <strong>Pinecone</strong>, I designed analytics dashboards and built models to predict customer churn.</p>
           <p>I’m interested in how machine learning can inform real-time decisions. My projects include retrieval-augmented AI applications, restaurant reservation bots, and automated trading systems for prediction markets.</p>
