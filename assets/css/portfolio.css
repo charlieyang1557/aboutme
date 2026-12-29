@@ -1,0 +1,286 @@
+/* Loaded only on the Projects and Experience pages. */
+html { font-size: 100%; }
+.portfolio {
+  --ink: #132339;
+  --body: #394b5d;
+  --secondary: #556679;
+  --link: #175bb5;
+  --rule: #dce3ea;
+  --gutter: clamp(1.25rem, 4.5vw, 3.75rem);
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  font: 400 1rem/1.55 var(--sans);
+  color: var(--body);
+}
+.portfolio [hidden] { display: none !important; }
+.portfolio #header { justify-content: center; height: 9rem; padding: 0; }
+#header .logo { border-width: 3px !important; padding: .75rem 1.4rem; font-size: 1.4rem; }
+#nav { margin-top: 0; height: auto; flex-wrap: wrap; }
+#nav ul.links { flex-wrap: wrap; }
+#nav ul.links li a { padding: 0 clamp(1rem, 2vw, 2rem); }
+#nav ul.links li.nav-cta a { color: #badaff; }
+#nav ul.links li.active a:hover { color: var(--link) !important; }
+.portfolio a:focus-visible, .portfolio summary:focus-visible, #site-menu:focus-visible,
+#nav ul.links li a:focus-visible { outline: 3px solid #478bde; outline-offset: 3px; }
+#nav ul.links li a:focus-visible { outline-offset: -4px; }
+
+#main {
+  padding: 0 var(--gutter) 3.25rem;
+  overflow-wrap: anywhere;
+}
+#main > * { padding: 0; border: 0; }
+#main h1, #main h2, #main h3 {
+  margin: 0;
+  text-transform: none;
+  font: 700 clamp(1.375rem, 2vw, 1.625rem)/1.2 var(--sans);
+  color: var(--ink);
+  letter-spacing: -.027em;
+  text-wrap: balance;
+}
+#main p { text-align: left; margin: 0; font-style: normal; font-size: 1rem; line-height: 1.6; }
+#main a { border-bottom: none; }
+#main a:hover, #main summary:hover { color: #12468c !important; }
+#main .page-title {
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(1.5rem, 3.2vw, 2.375rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+#main h1, #main #research-title {
+  font: 400 clamp(2.5rem, 5vw, 3.65rem)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+}
+#main .page-link, .project-link, #main summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: .5rem;
+  color: var(--link);
+  font-size: .938rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.glyph { width: 1em; height: 1em; position: relative; flex: none; }
+.glyph::before, .glyph::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  top: calc(50% - .055em);
+  left: .1em;
+  width: .8em;
+  height: .11em;
+}
+.glyph::after { transform: rotate(90deg); }
+.external { transform: rotate(-45deg) scale(.88); margin-right: .2rem; }
+.down { transform: rotate(90deg); }
+.external::after, .down::after {
+  width: .54em;
+  height: .54em;
+  left: .31em;
+  top: .23em;
+  background: transparent;
+  border: solid currentColor;
+  border-width: .11em .11em 0 0;
+  transform: rotate(45deg);
+}
+#main summary { list-style: none; cursor: pointer; }
+#main summary::-webkit-details-marker { display: none; }
+#main details[open] .expand::after { display: none; }
+
+/* The four covers share a two-by-two sheet. A one-pixel inset avoids seams. */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 2.6rem clamp(1.6rem,3.4vw,3.25rem);
+  align-items: start;
+}
+.project-art, .research-image {
+  display: block;
+  overflow: hidden;
+  background-color: #eef2f5;
+  border-radius: .65rem;
+}
+.project-art { aspect-ratio: 3 / 2; }
+.project-art::before {
+  display: block;
+  height: 100%;
+  content: "";
+  background: url("../../images/project-covers.webp") 0 0 / 200.6% 200.6% no-repeat;
+}
+.chat::before { background-position: right top; }
+.markets::before { background-position: left bottom; }
+.table::before { background-position: right bottom; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-art::before, .research-image img { transition: transform .28s ease; }
+  .project-art:hover::before, .research-image:hover img { transform: scale(1.025); }
+}
+.project .project-copy { padding-top: 1.25rem; }
+#main .tools { margin: .35rem 0 .7rem; color: var(--secondary); font-size: .875rem; font-weight: 500; }
+.project-actions { margin-top: .65rem; display: flow-root; }
+.project-link { float: left; margin-right: .75rem; }
+#main .project-actions summary { margin-left: auto; color: var(--secondary); font-weight: 500; }
+#main .project-actions details p {
+  clear: both;
+  border-left: 2px solid var(--rule);
+  margin-top: .5rem;
+  padding: .125rem 0 .125rem 1rem;
+}
+#main #research { margin-top: 3.5rem; scroll-margin-top: 1.5rem; }
+#main #research-title { font-size: clamp(2rem, 3vw, 2.75rem); padding-bottom: 1.25rem; }
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 26%) minmax(0,1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+#main .study h3 { font-size: 1.375rem; }
+.research-image { aspect-ratio: 3/2; }
+.research-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dashboard, .cascades, .vaccination { background: #fafbfd; }
+.dashboard img, .cascades img, .vaccination img { object-fit: contain; }
+
+/* Reading order stays the same when the job columns stack. */
+.job {
+  padding: 2.375rem 0 2rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.job header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  gap: .75rem 1rem;
+  align-items: center;
+}
+#main .job h2 { font-size: clamp(1.375rem, 1.85vw, 1.55rem); }
+.company-mark {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.625rem;
+  border-radius: .55rem;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  padding: .375rem;
+  overflow: hidden;
+}
+.company-mark img { display: block; max-width: 100%; height: 100%; object-fit: contain; }
+.company-mark img[src*="UCD"] { transform: translateX(11%) scale(1.34); }
+#main .role { margin-top: .25rem; color: var(--body); line-height: 1.35; font-weight: 500; }
+#main .when {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem .7rem;
+  font-size: .875rem;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+.when span + span::before { content: "·"; margin-right: .7rem; }
+#main .job summary { margin-top: .5rem; }
+.job details .fewer, .job details[open] .more { display: none; }
+.job details[open] .fewer { display: inline; }
+.job ul { margin: .55rem 0 0; padding: 0 0 0 1.15rem; }
+.job li { padding-left: .25rem; }
+.job li + li { margin-top: .75rem; }
+.job li::marker { color: var(--link); }
+
+#footer > section.split.contact > section { padding: 1.75rem var(--gutter); align-items: center; }
+#footer > section.split.contact > section > :first-child { width: auto; min-width: 5rem; margin: 0 1rem 0 0; }
+#footer > section.split.contact > section > :last-child { font-size: .9375rem; line-height: 1.5; overflow-wrap: anywhere; text-align: left; }
+#footer a, #footer h3 { color: var(--secondary); }
+
+@media (min-width: 981px) {
+  .job header { grid-template-columns: 5rem minmax(0, 1fr); align-items: start; }
+  .company-mark { grid-area: 1 / 1 / 3 / 2; }
+  #main .when { grid-column: 2; }
+}
+
+@media (max-width: 980px) {
+  .portfolio #header {
+    height: auto;
+    min-height: 4.625rem;
+    width: calc(100% - 4rem);
+    margin: 0 auto;
+    flex-direction: row;
+    gap: .75rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: .75rem 0;
+  }
+  #header .logo {
+    border-width: 2px !important;
+    padding: .75rem 1rem;
+    font-size: 1rem;
+  }
+  #site-menu {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    height: auto;
+    line-height: 1.4;
+    padding: 0;
+    box-shadow: none;
+    color: white !important;
+    font-size: .875rem;
+    letter-spacing: .065em;
+  }
+  .menu-icon {
+    display: block;
+    width: 1rem;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 5px currentColor, 0 -5px currentColor;
+  }
+  #site-menu[aria-expanded="true"] .menu-icon { transform: rotate(45deg); box-shadow: none; }
+  #site-menu[aria-expanded="true"] .menu-icon::before {
+    content: "";
+    display: block;
+    height: 2px;
+    transform: rotate(90deg);
+    background: currentColor;
+  }
+  #nav { display: block; height: auto; padding: .25rem 0; line-height: 3rem; background: #202c39; }
+  #nav ul.links { display: block; }
+  #nav ul.links li a { font-size: .875rem; padding: 0 var(--gutter); }
+  #nav ul.links li.nav-cta a::after { content: none; }
+  #nav ul.icons { display: flex; padding-left: calc(var(--gutter) - .6rem); }
+  #nav ul.icons a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .job { grid-template-columns: 1fr; gap: .9rem; padding: 1.75rem 0 1.25rem; }
+  .job header { grid-template-columns: minmax(0,1fr) 5rem; }
+}
+@media (max-width: 736px) {
+  .portfolio { --gutter: clamp(1.125rem, 5.6vw, 2rem); }
+  .portfolio #header { width: 100%; padding-inline: var(--gutter); }
+  #main, #footer, #nav { width: 100%; }
+  #main { padding-bottom: 1.75rem; }
+  #main .page-title { padding: 1.5rem 0; }
+  .projects-grid { grid-template-columns: minmax(0,1fr); row-gap: 1.85rem; }
+  .project .project-copy { padding-top: 1.125rem; }
+  #main #research { margin-top: 2.25rem; }
+  .study { display: block; padding: 1.5rem 0 1rem; }
+  .research-image { float: right; width: 30%; margin: 0 0 .75rem 1rem; }
+  #main .study h3 { font-size: 1.25rem; }
+  .study .project-copy > p { clear: both; }
+  #footer > section.split.contact > section { padding: 1.35rem var(--gutter); flex-wrap: wrap; row-gap: .5rem; }
+  #footer > section.split.contact > section > :first-child { font-size: .8125rem; min-width: 3.5rem; }
+  #footer > section.split.contact > section > :last-child { flex: 1 1 auto; width: auto; }
+}
+@media (max-width: 370px) {
+  #main h1 { font-size: 2.125rem; }
+  #main .page-link { font-size: .875rem; }
+  .job header { grid-template-columns: minmax(0,1fr) 4.25rem; gap: .65rem; }
+  #main .when { column-gap: .45rem; font-size: .8375rem; }
+  .when span + span::before { margin-right: .45rem; }
+  .research-image { margin-left: .75rem; }
+}
